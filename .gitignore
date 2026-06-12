@@ -1,0 +1,14 @@
+build/
+.cache/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+*.tmp
+test_tmp/
+data/
+*.user
+.vs/
+x64/
+Debug/
+Release/

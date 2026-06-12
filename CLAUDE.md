@@ -12,8 +12,8 @@ JSON 파일로 저장·불러오는 구조를 검증하는 Proof of Concept이�
 | 항목 | 내용 |
 |---|---|
 | 언어 | C++17 |
-| IDE / 빌드 | Visual Studio 2022 Community / MSBuild |
-| JSON | nlohmann/json (헤더 전용, `include/json.hpp`) |
+| IDE / 빌드 | Visual Studio 2022 / CMake + MSBuild |
+| JSON | nlohmann/json (FetchContent, `<nlohmann/json.hpp>`) |
 | 테스트 | Google Test (gtest) |
 | 데이터 저장 | JSON 파일 (`data/samples.json`, `data/orders.json`) |
 
@@ -23,28 +23,34 @@ JSON 파일로 저장·불러오는 구조를 검증하는 Proof of Concept이�
 
 ```
 DataPersistence-FJK/
+├── CMakeLists.txt          ← 빌드 정의 (nlohmann/json, gtest FetchContent)
 ├── CLAUDE.md               ← 이 파일
 ├── PRD.md                  ← PoC 요구사항 명세
-├── DataPersistence.sln
-├── DataPersistence/
-│   ├── DataPersistence.vcxproj
-│   ├── main.cpp
-│   ├── include/
-│   │   └── json.hpp        ← nlohmann/json 헤더
+├── GIT_CONVENTION.md       ← 커밋 컨벤션
+├── src/
 │   ├── model/
 │   │   ├── Sample.h / Sample.cpp
 │   │   └── Order.h  / Order.cpp
 │   ├── repository/
-│   │   ├── IRepository.h           ← CRUD 인터페이스
+│   │   ├── IRepository.h           ← CRUD 인터페이스 (template)
 │   │   ├── SampleRepository.h / .cpp
 │   │   └── OrderRepository.h  / .cpp
-│   └── data/               ← 런타임 생성 (JSON 파일 저장 위치)
-│       ├── samples.json
-│       └── orders.json
-└── DataPersistenceTest/
-    ├── DataPersistenceTest.vcxproj
-    ├── SampleRepositoryTest.cpp
-    └── OrderRepositoryTest.cpp
+│   └── main.cpp            ← 8단계 데모 시나리오
+├── test/
+│   ├── SampleRepositoryTest.cpp
+│   └── OrderRepositoryTest.cpp
+└── data/                   ← 런타임 생성 (gitignore)
+    ├── samples.json
+    └── orders.json
+```
+
+## 빌드 방법
+
+```bash
+cmake -B build -S .
+cmake --build build
+# 테스트 실행
+cd build && ctest --output-on-failure
 ```
 
 ---
