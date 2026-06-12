@@ -56,23 +56,31 @@ DataPersistence-FJK/
 
 > 빌드 도구 경로는 `DEV_ENV.md` 참조.
 
-**CMake 구성 (VS 2026 Generator)**
-```powershell
-cmake -B build -S . -G "Visual Studio 18 2026" -A x64
+**CMake 경로 (VS 2026 번들)**
+```
+C:\Program Files\Microsoft Visual Studio\18\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe
 ```
 
-**MSBuild로 빌드**
+**CMake 구성**
 ```powershell
-& "C:\Program Files\Microsoft Visual Studio\18\Community\MSBuild\Current\Bin\amd64\MSBuild.exe" `
-    build\DataPersistence.sln `
-    /p:Configuration=Debug `
-    /p:Platform=x64
+$cmake = "C:\Program Files\Microsoft Visual Studio\18\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe"
+& $cmake -B build -S . -G "Visual Studio 18 2026" -A x64
+```
+
+**빌드**
+```powershell
+& $cmake --build build --config Debug
 ```
 
 **테스트 실행**
 ```powershell
-cd build && ctest -C Debug --output-on-failure
+& $cmake -E chdir build ctest -C Debug --output-on-failure
+# 또는
+Set-Location build
+& "C:\Program Files\Microsoft Visual Studio\18\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\ctest.exe" -C Debug --output-on-failure
 ```
+
+> VS 2026은 `.sln` 대신 `.slnx` 포맷을 생성하므로 MSBuild 직접 호출 대신 `cmake --build` 사용을 권장한다.
 
 ---
 

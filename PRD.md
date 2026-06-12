@@ -94,7 +94,7 @@ class IRepository {
 public:
     virtual ~IRepository() = default;
 
-    virtual bool   save(const T& entity)           = 0;  // Create / Update
+    virtual bool   save(T& entity)                  = 0;  // Create / Update (신규 시 entity.id 자동 부여)
     virtual std::optional<T> findById(const std::string& id) const = 0;  // Read
     virtual std::vector<T>   findAll() const        = 0;  // Read All
     virtual bool   remove(const std::string& id)   = 0;  // Delete
@@ -211,9 +211,9 @@ PoC가 동작함을 콘솔에서 직접 보여주는 데모 흐름:
 
 ## 8. 완료 기준 (Definition of Done)
 
-- [ ] `SampleRepository` CRUD + JSON persist/load 동작
-- [ ] `OrderRepository` CRUD + JSON persist/load 동작
-- [ ] 프로그램 재시작 후에도 데이터 유지 확인 (main.cpp 데모)
-- [ ] Google Test 전체 통과
-- [ ] `data/*.json` 파일 형식이 명세와 일치
-- [ ] CLAUDE.md / PRD.md 최신 상태 유지
+- [x] `SampleRepository` CRUD + JSON flush/load 동작
+- [x] `OrderRepository` CRUD + JSON flush/load 동작
+- [x] 프로그램 재시작 후에도 데이터 유지 확인 (main.cpp 데모)
+- [x] Google Test 전체 통과 (30/30)
+- [x] `data/*.json` 파일 형식이 명세와 일치
+- [x] CLAUDE.md / PRD.md 최신 상태 유지
