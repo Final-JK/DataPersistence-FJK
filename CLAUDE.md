@@ -1,0 +1,81 @@
+# CLAUDE.md — DataPersistence-FJK PoC
+
+## 이 프로젝트의 역할
+
+**PoC-2: 데이터 영속성 처리** — 반도체 시료 생산주문관리 시스템의 핵심 데이터(시료, 주문)를
+JSON 파일로 저장·불러오는 구조를 검증하는 Proof of Concept이다.
+
+---
+
+## 기술 스택
+
+| 항목 | 내용 |
+|---|---|
+| 언어 | C++17 |
+| IDE / 빌드 | Visual Studio 2022 Community / MSBuild |
+| JSON | nlohmann/json (헤더 전용, `include/json.hpp`) |
+| 테스트 | Google Test (gtest) |
+| 데이터 저장 | JSON 파일 (`data/samples.json`, `data/orders.json`) |
+
+---
+
+## 프로젝트 구조
+
+```
+DataPersistence-FJK/
+├── CLAUDE.md               ← 이 파일
+├── PRD.md                  ← PoC 요구사항 명세
+├── DataPersistence.sln
+├── DataPersistence/
+│   ├── DataPersistence.vcxproj
+│   ├── main.cpp
+│   ├── include/
+│   │   └── json.hpp        ← nlohmann/json 헤더
+│   ├── model/
+│   │   ├── Sample.h / Sample.cpp
+│   │   └── Order.h  / Order.cpp
+│   ├── repository/
+│   │   ├── IRepository.h           ← CRUD 인터페이스
+│   │   ├── SampleRepository.h / .cpp
+│   │   └── OrderRepository.h  / .cpp
+│   └── data/               ← 런타임 생성 (JSON 파일 저장 위치)
+│       ├── samples.json
+│       └── orders.json
+└── DataPersistenceTest/
+    ├── DataPersistenceTest.vcxproj
+    ├── SampleRepositoryTest.cpp
+    └── OrderRepositoryTest.cpp
+```
+
+---
+
+## Claude의 역할 (이 공간에서)
+
+| 할 것 | 하지 말 것 |
+|---|---|
+| PRD에 따른 C++ 코드 구현 | 전체 시스템(SampleOrderSystem) 기능 구현 |
+| Repository 패턴으로 JSON CRUD 구현 | UI/메뉴 시스템 구현 (PoC 범위 초과) |
+| Google Test로 단위 테스트 작성 | DB 연동 (이 PoC는 JSON 파일만) |
+| CLAUDE.md / PRD.md 최신 상태 유지 | - |
+
+---
+
+## Git 커밋 규칙
+
+커밋 생성 시 반드시 `GIT_CONVENTION.md`를 따른다.
+
+```bash
+git commit -s -m "[타입] 제목"
+```
+
+타입: `feat` / `fix` / `refactor` / `test` / `docs` / `chore` / `style`
+
+---
+
+
+## 핵심 설계 원칙
+
+1. **Repository 패턴**: 데이터 접근 로직을 `IRepository<T>` 인터페이스로 추상화
+2. **단일 책임**: Model은 데이터 구조만, Repository는 파일 I/O만 담당
+3. **원자적 저장**: 저장 실패 시 기존 파일 손상 방지 (임시 파일 → 교체)
+4. **ID 자동 생성**: Sample은 `S-NNN` 형식, Order는 `ORD-YYYYMMDD-NNNN` 형식
