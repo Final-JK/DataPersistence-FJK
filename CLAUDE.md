@@ -1,9 +1,14 @@
 # CLAUDE.md — DataPersistence-FJK PoC
 
+@DEV_ENV.md
+@GIT_CONVENTION.md
+
 ## 이 프로젝트의 역할
 
 **PoC-2: 데이터 영속성 처리** — 반도체 시료 생산주문관리 시스템의 핵심 데이터(시료, 주문)를
 JSON 파일로 저장·불러오는 구조를 검증하는 Proof of Concept이다.
+
+> 데이터 영속성 = application을 재실행해도 데이터가 유지되는 성질
 
 ---
 
@@ -12,7 +17,7 @@ JSON 파일로 저장·불러오는 구조를 검증하는 Proof of Concept이�
 | 항목 | 내용 |
 |---|---|
 | 언어 | C++17 |
-| IDE / 빌드 | Visual Studio 2022 / CMake + MSBuild |
+| IDE / 빌드 | Visual Studio 2026 / CMake + MSBuild |
 | JSON | nlohmann/json (FetchContent, `<nlohmann/json.hpp>`) |
 | 테스트 | Google Test (gtest) |
 | 데이터 저장 | JSON 파일 (`data/samples.json`, `data/orders.json`) |
@@ -27,6 +32,7 @@ DataPersistence-FJK/
 ├── CLAUDE.md               ← 이 파일
 ├── PRD.md                  ← PoC 요구사항 명세
 ├── GIT_CONVENTION.md       ← 커밋 컨벤션
+├── DEV_ENV.md              ← 개발 환경 설정
 ├── src/
 │   ├── model/
 │   │   ├── Sample.h / Sample.cpp
@@ -44,13 +50,28 @@ DataPersistence-FJK/
     └── orders.json
 ```
 
+---
+
 ## 빌드 방법
 
-```bash
-cmake -B build -S .
-cmake --build build
-# 테스트 실행
-cd build && ctest --output-on-failure
+> 빌드 도구 경로는 `DEV_ENV.md` 참조.
+
+**CMake 구성 (VS 2026 Generator)**
+```powershell
+cmake -B build -S . -G "Visual Studio 18 2026" -A x64
+```
+
+**MSBuild로 빌드**
+```powershell
+& "C:\Program Files\Microsoft Visual Studio\18\Community\MSBuild\Current\Bin\amd64\MSBuild.exe" `
+    build\DataPersistence.sln `
+    /p:Configuration=Debug `
+    /p:Platform=x64
+```
+
+**테스트 실행**
+```powershell
+cd build && ctest -C Debug --output-on-failure
 ```
 
 ---
@@ -65,19 +86,6 @@ cd build && ctest --output-on-failure
 | CLAUDE.md / PRD.md 최신 상태 유지 | - |
 
 ---
-
-## Git 커밋 규칙
-
-커밋 생성 시 반드시 `GIT_CONVENTION.md`를 따른다.
-
-```bash
-git commit -s -m "[타입] 제목"
-```
-
-타입: `feat` / `fix` / `refactor` / `test` / `docs` / `chore` / `style`
-
----
-
 
 ## 핵심 설계 원칙
 
