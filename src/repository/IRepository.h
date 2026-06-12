@@ -15,5 +15,5 @@ public:
     virtual bool remove(const std::string& id) = 0;
 
     virtual bool load() = 0;      // 파일 → 메모리
-    virtual bool persist() = 0;   // 메모리 → 파일
+    virtual bool flush() = 0;      // 메모리 → 파일
 };

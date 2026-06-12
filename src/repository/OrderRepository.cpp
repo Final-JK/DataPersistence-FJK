@@ -104,7 +104,7 @@ bool OrderRepository::load() {
     return true;
 }
 
-bool OrderRepository::persist() {
+bool OrderRepository::flush() {
     nlohmann::json j;
     j["nextSeq"] = nextSeq_;
     j["orders"]  = nlohmann::json::array();

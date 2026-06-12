@@ -145,7 +145,7 @@ TEST_F(OrderRepositoryTest, PersistenceAcrossReload) {
         Order o = makeOrder("S-001", "삼성전자", 200, OrderStatus::RESERVED);
         repo.save(o);
         savedId = o.orderId;
-        EXPECT_TRUE(repo.persist());
+        EXPECT_TRUE(repo.flush());
     }
     {
         OrderRepository repo(testFile);
@@ -171,7 +171,7 @@ TEST_F(OrderRepositoryTest, PersistencePreservesStatusChange) {
 
         o.status = OrderStatus::CONFIRMED;
         repo.save(o);
-        repo.persist();
+        repo.flush();
     }
     {
         OrderRepository repo(testFile);

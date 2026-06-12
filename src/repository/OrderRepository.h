@@ -13,7 +13,7 @@ public:
     std::vector<Order> findAll() const override;
     bool remove(const std::string& id) override;
     bool load() override;
-    bool persist() override;
+    bool flush() override;
 
     std::vector<Order> findByStatus(OrderStatus status) const;
     std::vector<Order> findBySampleId(const std::string& sampleId) const;

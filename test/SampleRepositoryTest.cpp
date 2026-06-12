@@ -181,7 +181,7 @@ TEST_F(SampleRepositoryTest, PersistenceAcrossReload) {
         Sample s = makeSample("영속성 테스트", 0.6, 0.88, 300);
         repo.save(s);
         savedId = s.id;
-        EXPECT_TRUE(repo.persist());
+        EXPECT_TRUE(repo.flush());
     }
 
     // 2차 인스턴스: 재로드 후 데이터 확인
@@ -204,7 +204,7 @@ TEST_F(SampleRepositoryTest, PersistencePreservesMultipleItems) {
         repo.save(makeSample("Alpha", 0.1, 0.9, 10));
         repo.save(makeSample("Beta",  0.2, 0.8, 20));
         repo.save(makeSample("Gamma", 0.3, 0.7, 30));
-        repo.persist();
+        repo.flush();
     }
     {
         SampleRepository repo(testFile);
@@ -226,7 +226,7 @@ TEST_F(SampleRepositoryTest, NextIdContinuesAfterReload) {
         Sample s1 = makeSample("First", 0.5, 0.9, 100);
         repo.save(s1);
         EXPECT_EQ("S-001", s1.id);
-        repo.persist();
+        repo.flush();
     }
     {
         SampleRepository repo(testFile);

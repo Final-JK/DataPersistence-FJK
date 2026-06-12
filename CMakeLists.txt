@@ -4,6 +4,11 @@ project(DataPersistence LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
+# MSVC: UTF-8 소스 파일 인코딩 명시 (한글 포함 파일 정상 처리)
+if(MSVC)
+    add_compile_options(/utf-8)
+endif()
+
 include(FetchContent)
 
 FetchContent_Declare(

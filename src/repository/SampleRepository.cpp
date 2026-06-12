@@ -79,7 +79,7 @@ bool SampleRepository::load() {
     return true;
 }
 
-bool SampleRepository::persist() {
+bool SampleRepository::flush() {
     nlohmann::json j;
     j["nextId"]  = nextId_;
     j["samples"] = nlohmann::json::array();

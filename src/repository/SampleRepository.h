@@ -13,7 +13,7 @@ public:
     std::vector<Sample> findAll() const override;
     bool remove(const std::string& id) override;
     bool load() override;
-    bool persist() override;
+    bool flush() override;
 
     std::vector<Sample> findByName(const std::string& keyword) const;
     bool updateStock(const std::string& id, int delta);

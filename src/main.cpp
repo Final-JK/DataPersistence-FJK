@@ -49,7 +49,7 @@ int main() {
         repo.save(s2);
         std::cout << "  등록: " << s2.id << " - " << s2.name << "\n";
 
-        repo.persist();
+        repo.flush();
         std::cout << "  → data/samples.json 저장 완료\n\n";
     }
 
@@ -76,7 +76,7 @@ int main() {
         repo.updateStock("S-001", -100);
         const auto updated = repo.findById("S-001");
         std::cout << "  S-001 재고 -100ea → " << updated->stock << "ea\n";
-        repo.persist();
+        repo.flush();
         std::cout << "\n";
     }
 
@@ -117,7 +117,7 @@ int main() {
         repo.save(o2);
         std::cout << "  등록: " << o2.orderId << " [" << toString(o2.status) << "]\n";
 
-        repo.persist();
+        repo.flush();
         std::cout << "  → data/orders.json 저장 완료\n\n";
     }
 
@@ -136,7 +136,7 @@ int main() {
             std::cout << "  " << orders[0].orderId
                       << ": RESERVED → CONFIRMED\n";
         }
-        repo.persist();
+        repo.flush();
         std::cout << "\n";
     }
 
@@ -148,7 +148,7 @@ int main() {
         SampleRepository repo;
         repo.load();
         repo.remove("S-002");
-        repo.persist();
+        repo.flush();
         std::cout << "  S-002 삭제 → 잔여 시료 "
                   << repo.findAll().size() << "건\n\n";
     }

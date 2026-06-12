@@ -99,7 +99,7 @@ public:
     virtual std::vector<T>   findAll() const        = 0;  // Read All
     virtual bool   remove(const std::string& id)   = 0;  // Delete
     virtual bool   load()                           = 0;  // 파일 → 메모리
-    virtual bool   persist()                        = 0;  // 메모리 → 파일
+    virtual bool   flush()                        = 0;  // 메모리 → 파일
 };
 ```
 
@@ -114,7 +114,7 @@ public:
 | `updateStock(id, delta)` | 재고 증감 처리 (음수 가능, 0 미만 방지) |
 | `remove(id)` | 시료 삭제 |
 | `load()` | `data/samples.json` 읽기 |
-| `persist()` | `data/samples.json` 쓰기 |
+| `flush()` | `data/samples.json` 쓰기 |
 
 ### 3-3. `OrderRepository`
 
@@ -127,7 +127,7 @@ public:
 | `findBySampleId(sampleId)` | 특정 시료의 주문 목록 |
 | `remove(orderId)` | 주문 삭제 |
 | `load()` | `data/orders.json` 읽기 |
-| `persist()` | `data/orders.json` 쓰기 |
+| `flush()` | `data/orders.json` 쓰기 |
 
 ---
 
@@ -163,7 +163,7 @@ public:
 | `UpdateStock` | 재고 증감 후 값 확인 |
 | `UpdateStockBelowZero` | 재고가 0 미만이 되지 않는지 확인 |
 | `DeleteSample` | 삭제 후 findAll() 결과에서 제거 확인 |
-| `PersistenceAcrossReload` | persist() → 새 Repository 인스턴스 load() → 데이터 동일 |
+| `PersistenceAcrossReload` | flush() → 새 Repository 인스턴스 load() → 데이터 동일 |
 
 ### OrderRepository 테스트
 
@@ -173,7 +173,7 @@ public:
 | `AutoOrderIdGeneration` | orderId 자동 생성 형식 확인 |
 | `FindByStatus` | 상태별 필터링 |
 | `UpdateOrderStatus` | 상태 변경 후 저장·재로드 |
-| `PersistenceAcrossReload` | persist() → 새 인스턴스 load() → 데이터 동일 |
+| `PersistenceAcrossReload` | flush() → 새 인스턴스 load() → 데이터 동일 |
 
 ---
 
@@ -204,7 +204,7 @@ PoC가 동작함을 콘솔에서 직접 보여주는 데모 흐름:
 6. 데이터 삭제 (Delete)
    → S-002 삭제 후 목록 1건 확인
 
-7. 최종 persist() → 재로드 확인
+7. 최종 flush() → 재로드 확인
 ```
 
 ---
